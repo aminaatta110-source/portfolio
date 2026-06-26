@@ -1,0 +1,1093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amina Mohammed — AI & Cybersecurity</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0e17;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --accent: #00e5c3;
+    --accent2: #7b5ea7;
+    --text: #e8edf5;
+    --muted: #8892a4;
+    --border: #1f2d42;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 6vw;
+    background: rgba(10,14,23,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 6rem 6vw 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .hero-name {
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.2rem;
+  }
+  .hero-name span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-tagline {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    max-width: 480px;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-bottom: 2.5rem;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .badge.highlight {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,229,195,0.05);
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.75rem 1.6rem;
+    border-radius: 6px;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: #00ffda; }
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Hero right — stat card */
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+    transition: border-color 0.2s;
+  }
+  .stat-card:hover { border-color: var(--accent); }
+  .stat-card.wide { grid-column: span 2; }
+  .stat-num {
+    font-family: var(--mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── GRID BG ── */
+  .grid-bg {
+    position: absolute; inset: 0; z-index: -1;
+    background-image:
+      linear-gradient(rgba(0,229,195,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,195,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,94,167,0.12) 0%, transparent 70%);
+    top: -100px; right: -100px; z-index: -1;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 6vw; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 3rem;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--surface); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 0.8rem;
+  }
+  .project-name {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+  }
+  .project-award {
+    font-size: 0.7rem;
+    font-family: var(--mono);
+    color: #f0c040;
+    background: rgba(240,192,64,0.1);
+    border: 1px solid rgba(240,192,64,0.25);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .project-year {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 0.8rem;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+  .project-stack {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    padding: 0.25rem 0.55rem;
+    background: var(--surface2);
+    border-radius: 4px;
+    color: var(--muted);
+  }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    margin-top: 1rem;
+    font-size: 0.82rem;
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .project-link:hover { text-decoration: underline; }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem;
+  }
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pill {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.7rem;
+    background: var(--surface2);
+    border-radius: 20px;
+    color: var(--text);
+  }
+
+  /* ── EXPERIENCE / EDUCATION ── */
+  .timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .timeline-date {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding-top: 0.2rem;
+    text-align: right;
+  }
+  .timeline-content {
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--border);
+    position: relative;
+  }
+  .timeline-content::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .timeline-role { font-weight: 700; font-size: 1rem; margin-bottom: 0.2rem; }
+  .timeline-org { font-size: 0.85rem; color: var(--accent); margin-bottom: 0.6rem; }
+  .timeline-desc { font-size: 0.88rem; color: var(--muted); }
+
+  /* ── CERTS ── */
+  .certs-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .cert-item {
+    display: flex; align-items: flex-start; gap: 0.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+  }
+  .cert-icon {
+    color: var(--accent);
+    font-size: 1.1rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+  }
+  .cert-name { font-size: 0.88rem; font-weight: 600; }
+  .cert-by { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--surface); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.4rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+    transition: border-color 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); }
+  .contact-link-icon { color: var(--accent); font-size: 1.1rem; width: 20px; }
+  .contact-link-label { font-size: 0.8rem; color: var(--muted); }
+  .contact-link-value { font-size: 0.9rem; font-weight: 600; }
+  .contact-headline {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .contact-sub { color: var(--muted); font-size: 0.95rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 6vw;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* ── GALLERY ── */
+  #gallery { background: var(--surface); }
+  .gallery-intro {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    max-width: 560px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  .gallery-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+  }
+  .gallery-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .gallery-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-thumb-ibm    { background: linear-gradient(135deg, #0f1c2e 0%, #0530ad 100%); }
+  .gallery-thumb-meta   { background: linear-gradient(135deg, #0d1117 0%, #1877f2 100%); }
+  .gallery-thumb-db     { background: linear-gradient(135deg, #0d1117 0%, #ff3621 100%); }
+  .gallery-thumb-sdaia  { background: linear-gradient(135deg, #0d1117 0%, #006c35 100%); }
+  .gallery-thumb-misk   { background: linear-gradient(135deg, #0d1117 0%, #7b5ea7 100%); }
+  .gallery-thumb-cambridge { background: linear-gradient(135deg, #0d1117 0%, #a41c35 100%); }
+  .gallery-thumb-kscdr  { background: linear-gradient(135deg, #0d1117 0%, #00e5c3 100%); }
+  .gallery-thumb-monshaat { background: linear-gradient(135deg, #0d1117 0%, #f0c040 100%); }
+  .gallery-badge-label {
+    position: absolute;
+    bottom: 0.6rem; left: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .gallery-info {
+    padding: 1rem 1.2rem 1.2rem;
+  }
+  .gallery-cert-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    line-height: 1.3;
+  }
+  .gallery-issuer {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .gallery-desc {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .gallery-tag {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.2rem 0.5rem;
+    background: var(--surface2);
+    border-radius: 4px;
+    color: var(--muted);
+  }
+
+  /* ── HAMBURGER NAV ── */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 4px;
+    background: none;
+    border: none;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle.open span:nth-child(2) { opacity: 0; }
+  .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    /* Nav */
+    .nav-toggle { display: flex; }
+    .nav-links {
+      display: none;
+      position: fixed;
+      top: 60px; left: 0; right: 0;
+      background: rgba(10,14,23,0.97);
+      backdrop-filter: blur(12px);
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      z-index: 99;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; text-align: center; }
+    .nav-links a {
+      display: block;
+      padding: 0.9rem 0;
+      font-size: 0.95rem;
+    }
+
+    /* Hero */
+    .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .stat-card.wide { grid-column: span 2; }
+    #hero { padding: 5rem 5vw 3rem; }
+    .hero-name { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+    .hero-tagline { font-size: 1rem; }
+
+    /* Sections */
+    section { padding: 4rem 5vw; }
+    .section-title { margin-bottom: 2rem; }
+
+    /* Projects */
+    .projects-grid { grid-template-columns: 1fr; }
+
+    /* Skills */
+    .skills-grid { grid-template-columns: 1fr; }
+
+    /* Timeline */
+    .timeline-item { grid-template-columns: 1fr; gap: 0.3rem; }
+    .timeline-date { text-align: left; }
+    .timeline-content { padding-left: 1rem; }
+
+    /* Certs */
+    .certs-list { grid-template-columns: 1fr; }
+
+    /* Gallery */
+    .gallery-grid { grid-template-columns: 1fr; }
+
+    /* Contact */
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-links { margin-top: 0; }
+
+    /* Footer */
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+
+    /* Stat cards */
+    .stat-num { font-size: 1.6rem; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .hero-ctas { flex-direction: column; }
+    .hero-ctas .btn { width: 100%; justify-content: center; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .btn { font-size: 0.85rem; padding: 0.65rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">amina.dev</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#projects" onclick="closeNav()">Projects</a></li>
+    <li><a href="#skills" onclick="closeNav()">Skills</a></li>
+    <li><a href="#experience" onclick="closeNav()">Experience</a></li>
+    <li><a href="#gallery" onclick="closeNav()">Gallery</a></li>
+    <li><a href="#contact" onclick="closeNav()">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div class="glow"></div>
+  <div class="hero-grid">
+    <div>
+      <p class="hero-eyebrow">// Final-Year CS Student · Riyadh, SA</p>
+      <h1 class="hero-name">Amina<br><span>Mohammed</span></h1>
+      <p class="hero-tagline">Final-year CS student at AlMa'arefa University with a perfect 4.0 GPA, specialising in AI/ML and cybersecurity. I build end-to-end AI products — from transformer-based fake ad detectors to accessible learning platforms — and I've won recognition at national hackathons across Saudi Arabia.</p>
+      <div class="hero-badges">
+        <span class="badge highlight">4.0 GPA · Dean's List</span>
+        <span class="badge">AI / ML</span>
+        <span class="badge">Cybersecurity</span>
+        <span class="badge">NLP</span>
+        <span class="badge">LLMs</span>
+      </div>
+      <div class="hero-ctas">
+        <a href="mailto:aminaatta110@gmail.com" class="btn btn-primary">Get in touch</a>
+        <a href="https://github.com/aminaatta110-source" target="_blank" class="btn btn-outline">GitHub ↗</a>
+        <a href="https://linkedin.com/in/amina-mohammed-1905a7264" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">4.0</div>
+        <div class="stat-label">GPA · Perfect Score</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Projects Shipped</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3×</div>
+        <div class="stat-label">Hackathon Winner</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">7.5</div>
+        <div class="stat-label">IELTS Score</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="section-eyebrow">// What I've built</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">Faraj</div>
+          <span class="project-award">🏆 KSCDR AI Hackathon</span>
+        </div>
+        <div class="project-year">2026 · Education Track</div>
+        <p class="project-desc">Bilingual AI-powered accessible learning platform for students with disabilities. Generates per-disability adapted content (dyslexia, ADHD, visual impairment, motor, cognitive, deaf/HoH) from a single teacher upload.</p>
+        <div class="project-stack">
+          <span class="tag">React.js</span><span class="tag">FastAPI</span><span class="tag">Claude API</span><span class="tag">ElevenLabs TTS</span><span class="tag">Whisper</span><span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">RASID</div>
+          <span class="project-award">🎓 Graduation Project</span>
+        </div>
+        <div class="project-year">2025–26</div>
+        <p class="project-desc">Bilingual AI system detecting fake and manipulative online ads. Fine-tuned AraBERT v2 and BERT-base in a 3-class pipeline (Safe / Manipulative / Fraudulent) with explainable AI (LIME) and a real-time browser extension.</p>
+        <div class="project-stack">
+          <span class="tag">AraBERT</span><span class="tag">BERT</span><span class="tag">Flask</span><span class="tag">LIME</span><span class="tag">XAI</span><span class="tag">OCR</span><span class="tag">Streamlit</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">Kunh</div>
+          <span class="project-award">🏆 Monshaat Hackathon</span>
+        </div>
+        <div class="project-year">2024</div>
+        <p class="project-desc">AI-powered Arabic learning platform for non-native speakers with speech recognition, pronunciation scoring, and adaptive learning. Covers 12 real-life scenarios, all four language skills, and 500+ words in MSA and Saudi dialect.</p>
+        <div class="project-stack">
+          <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">ASR</span><span class="tag">TTS</span><span class="tag">Arabic NLP</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">Mithaqy</div>
+          <span class="project-award">⭐ Outstanding Project</span>
+        </div>
+        <div class="project-year">2024 · Monshaat Al Ailiyyah Hackathon</div>
+        <p class="project-desc">Family governance platform for legal and financial structuring. Recognised as an Outstanding Selected Project at the national level.</p>
+        <div class="project-stack">
+          <span class="tag">Web</span><span class="tag">Governance</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">AccessShield</div>
+        </div>
+        <div class="project-year">2025</div>
+        <p class="project-desc">Secure REST API with JWT auth (HS256), bcrypt hashing, and rate limiting. Mitigates brute-force, timing, and privilege-escalation attacks across 6 endpoints.</p>
+        <div class="project-stack">
+          <span class="tag">Flask</span><span class="tag">JWT</span><span class="tag">bcrypt</span><span class="tag">Python</span>
+        </div>
+        <a href="https://github.com/aminaatta110-source/AccessShield" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">VaultX</div>
+        </div>
+        <div class="project-year">2025</div>
+        <p class="project-desc">Secure password vault with AES-256-CBC encryption and PBKDF2-HMAC-SHA256 key derivation (390K rounds). Master password never stored.</p>
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">AES-256</span><span class="tag">PBKDF2</span>
+        </div>
+        <a href="https://github.com/aminaatta110-source/VaultX" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">Artemis</div>
+        </div>
+        <div class="project-year">2024</div>
+        <p class="project-desc">AI-powered career-guidance web app delivering personalised recommendations via LLM-backed analysis.</p>
+        <div class="project-stack">
+          <span class="tag">AI</span><span class="tag">LLM</span><span class="tag">Web App</span>
+        </div>
+        <a href="https://github.com/aminaatta110-source/Artemis-Career-Compass" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-name">AI Recycling Assistant</div>
+          <span class="project-award">🏆 AthkaU · SDAIA & Microsoft</span>
+        </div>
+        <div class="project-year">2024</div>
+        <p class="project-desc">Tech prototype for social and environmental impact, built at the AthkaU Hackathon hosted by SDAIA and Microsoft.</p>
+        <div class="project-stack">
+          <span class="tag">AI</span><span class="tag">Prototype</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <p class="section-eyebrow">// What I work with</p>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Security</div>
+        <div class="skill-pills">
+          <span class="pill">Kali Linux</span><span class="pill">Wireshark</span><span class="pill">AES-256</span><span class="pill">PBKDF2</span><span class="pill">JWT</span><span class="pill">Ethical Hacking</span><span class="pill">Cisco Labs</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI / ML</div>
+        <div class="skill-pills">
+          <span class="pill">scikit-learn</span><span class="pill">Hugging Face</span><span class="pill">Transformers</span><span class="pill">LLMs</span><span class="pill">NLP</span><span class="pill">Flask</span><span class="pill">Databricks</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Languages</div>
+        <div class="skill-pills">
+          <span class="pill">Python</span><span class="pill">C++</span><span class="pill">Java</span><span class="pill">SQL</span><span class="pill">PHP</span><span class="pill">HTML</span><span class="pill">Bash</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Systems</div>
+        <div class="skill-pills">
+          <span class="pill">Linux / Unix</span><span class="pill">Distributed Systems</span><span class="pill">PostgreSQL</span><span class="pill">REST APIs</span><span class="pill">Database Design</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Languages Spoken</div>
+        <div class="skill-pills">
+          <span class="pill">Urdu — Native</span><span class="pill">English — Fluent (IELTS 7.5)</span><span class="pill">Arabic — Intermediate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE & EDUCATION -->
+<section id="experience" style="background: var(--surface);">
+  <div class="section-inner">
+    <p class="section-eyebrow">// Background</p>
+    <h2 class="section-title">Experience & Education</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">Jan – Jul 2025</div>
+        <div class="timeline-content">
+          <div class="timeline-role">Teaching Assistant</div>
+          <div class="timeline-org">AlMa'arefa University, Riyadh</div>
+          <div class="timeline-desc">Delivered lab sessions for 50+ students. Designed slides, problem sets, and lab materials. Provided one-to-one tutoring support.</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Jan 2023 – Sept 2026</div>
+        <div class="timeline-content">
+          <div class="timeline-role">B.Sc Computer Science</div>
+          <div class="timeline-org">AlMa'arefa University, Riyadh</div>
+          <div class="timeline-desc">4.00 / 4.00 GPA · Dean's List · Top Student — Dept. of CS & Information Systems.<br>Coursework: Machine Learning · AI · Information Security · Data Structures & Algorithms · OS · Distributed Systems</div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">July 2022</div>
+        <div class="timeline-content">
+          <div class="timeline-role">Cambridge IGCSEs & AS/A-Levels</div>
+          <div class="timeline-org">New Middle East International School, Riyadh</div>
+          <div class="timeline-desc">Outstanding Cambridge Learner Award · Top in Region (Central Province, Saudi Arabia) across 7 subjects · Issued by Cambridge Assessment International Education.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certs">
+  <div class="section-inner">
+    <p class="section-eyebrow">// Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="certs-list">
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">Ethical Hacking with Kali Linux</div>
+          <div class="cert-by">IBM</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">Meta Data Analyst Professional Certificate</div>
+          <div class="cert-by">Meta</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">Get Started with Databricks for Machine Learning</div>
+          <div class="cert-by">Databricks</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">Designing National Stackable Credentials Micro Credential Frameworks</div>
+          <div class="cert-by">SDAIA</div>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">Strategic Thinking and Decision Making</div>
+          <div class="cert-by">Misk Foundation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-inner">
+    <p class="section-eyebrow">// Credentials & Recognition</p>
+    <h2 class="section-title">Certificates & Awards</h2>
+    <p class="gallery-intro">A collection of certifications, hackathon recognitions, and academic honours earned across AI, cybersecurity, and software development.</p>
+    <div class="gallery-grid">
+
+      <div class="gallery-card">
+        <div class="gallery-thumb gallery-thumb-kscdr">
+          <span>🏆</span>
+          <span class="gallery-badge-label">Hackathon · 2026</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-cert-name">KSCDR AI Hackathon — 1st Place</div>
+          <div class="gallery-issuer">King Salman Centre for Disability Research</div>
+          <div class="gallery-desc">Awarded for Faraj, an AI-powered accessible learning platform for students with disabilities. National-level competition hosted by KSCDR.</div>
+          <span class="gallery-tag">AI · Accessibility · Education</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-thumb gallery-thumb-monshaat">
+          <span>🏆</span>
+          <span class="gallery-badge-label">Hackathon · 2024</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-cert-name">Monshaat Hackathon — Winner</div>
+          <div class="gallery-issuer">Monshaat (SME General Authority)</div>
+          <div class="gallery-desc">Recognised for Kunh, an AI-powered Arabic learning platform with speech recognition and adaptive learning for non-native speakers.</div>
+          <span class="gallery-tag">Arabic NLP · Speech AI</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-thumb gallery-thumb-sdaia">
+          <span>🏆</span>
+          <span class="gallery-badge-label">Hackathon · 2024</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-cert-name">AthkaU Hackathon — Winner</div>
+          <div class="gallery-issuer">SDAIA & Microsoft</div>
+          <div class="gallery-desc">Built an AI Recycling Assistant prototype for social and environmental impact at the AthkaU Hackathon jointly hosted by SDAIA and Microsoft.</div>
+          <span class="gallery-tag">AI · Sustainability</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-thumb gallery-thumb-cambridge">
+          <span>🎖</span>
+          <span class="gallery-badge-label">Academic · 2022</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-cert-name">Outstanding Cambridge Learner Award</div>
+          <div class="gallery-issuer">Cambridge Assessment International Education</div>
+          <div class="gallery-desc">Top in Region (Central Province, Saudi Arabia) across 7 subjects at Cambridge IGCSEs & AS/A-Levels.</div>
+          <span class="gallery-tag">Academic Excellence · Top in Region</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-thumb gallery-thumb-ibm">
+          <span>🛡</span>
+          <span class="gallery-badge-label">Certification</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-cert-name">Ethical Hacking with Kali Linux</div>
+          <div class="gallery-issuer">IBM</div>
+          <div class="gallery-desc">Professional certification covering penetration testing, vulnerability assessment, and ethical hacking methodology using Kali Linux tools.</div>
+          <span class="gallery-tag">Cybersecurity · Kali Linux</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-thumb gallery-thumb-meta">
+          <span>📊</span>
+          <span class="gallery-badge-label">Certification</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-cert-name">Meta Data Analyst Professional Certificate</div>
+          <div class="gallery-issuer">Meta</div>
+          <div class="gallery-desc">Comprehensive professional certification in data analysis, statistical thinking, and applied data science workflows.</div>
+          <span class="gallery-tag">Data Analysis · Statistics</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-thumb gallery-thumb-db">
+          <span>⚙️</span>
+          <span class="gallery-badge-label">Certification</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-cert-name">Get Started with Databricks for ML</div>
+          <div class="gallery-issuer">Databricks</div>
+          <div class="gallery-desc">Hands-on certification in machine learning workflows using the Databricks Lakehouse Platform, including MLflow and distributed training.</div>
+          <span class="gallery-tag">ML · Databricks · MLflow</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-thumb gallery-thumb-sdaia">
+          <span>🎓</span>
+          <span class="gallery-badge-label">Certification</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-cert-name">Designing National Stackable Credentials Frameworks</div>
+          <div class="gallery-issuer">SDAIA</div>
+          <div class="gallery-desc">Micro-credential certification on designing national credential frameworks, issued by Saudi Arabia's AI authority.</div>
+          <span class="gallery-tag">Policy · Credentials Design</span>
+        </div>
+      </div>
+
+      <div class="gallery-card">
+        <div class="gallery-thumb gallery-thumb-misk">
+          <span>💡</span>
+          <span class="gallery-badge-label">Certification</span>
+        </div>
+        <div class="gallery-info">
+          <div class="gallery-cert-name">Strategic Thinking & Decision Making</div>
+          <div class="gallery-issuer">Misk Foundation</div>
+          <div class="gallery-desc">Leadership and strategy certification from the Misk Foundation, Saudi Arabia's leading youth empowerment organisation.</div>
+          <span class="gallery-tag">Leadership · Strategy</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <p class="section-eyebrow">// Let's connect</p>
+        <h2 class="contact-headline">Open to opportunities in AI, security, and beyond.</h2>
+        <p class="contact-sub">Whether it's a full-time role, internship, collaboration, or just a conversation — feel free to reach out.</p>
+      </div>
+      <div>
+        <div class="contact-links">
+          <a href="mailto:aminaatta110@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉</span>
+            <div>
+              <div class="contact-link-label">Email</div>
+              <div class="contact-link-value">aminaatta110@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://linkedin.com/in/amina-mohammed-1905a7264" target="_blank" class="contact-link">
+            <span class="contact-link-icon">in</span>
+            <div>
+              <div class="contact-link-label">LinkedIn</div>
+              <div class="contact-link-value">amina-mohammed-1905a7264</div>
+            </div>
+          </a>
+          <a href="https://github.com/aminaatta110-source" target="_blank" class="contact-link">
+            <span class="contact-link-icon">⌥</span>
+            <div>
+              <div class="contact-link-label">GitHub</div>
+              <div class="contact-link-value">aminaatta110-source</div>
+            </div>
+          </a>
+          <a href="tel:+966570758325" class="contact-link">
+            <span class="contact-link-icon">☏</span>
+            <div>
+              <div class="contact-link-label">Phone</div>
+              <div class="contact-link-value">+966 570 758 325</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Amina Mohammed · Riyadh, SA</span>
+  <span>Built from CV · 2026</span>
+</footer>
+
+<script>
+  function toggleNav() {
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.classList.toggle('open');
+    links.classList.toggle('open');
+  }
+  function closeNav() {
+    document.getElementById('navToggle').classList.remove('open');
+    document.getElementById('navLinks').classList.remove('open');
+  }
+  // Close nav when clicking outside
+  document.addEventListener('click', function(e) {
+    const nav = document.querySelector('nav');
+    if (!nav.contains(e.target)) closeNav();
+  });
+
+  // Scroll-triggered fade-in for gallery cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.gallery-card, .project-card, .stat-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.4s ease, transform 0.4s ease, border-color 0.2s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
